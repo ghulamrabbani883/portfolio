@@ -35,7 +35,7 @@ export default function ProjectsSection() {
             "Sentence Transformers"
         ],
         colors: "from-cyan-500 to-blue-600",
-        link: "/documind",
+        link: "https://frontend-lime-five-42.vercel.app/",
         linkColor: "blue",
         icon: (
             <svg className="w-16 h-16 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
