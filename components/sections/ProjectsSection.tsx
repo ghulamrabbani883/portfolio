@@ -13,7 +13,7 @@ export default function ProjectsSection() {
             "Streamlit"
         ],
         colors: "from-violet-500 to-purple-600",
-        link: "/agentflow",
+        link: "https://agentflow-xlvwf6hd6f4nvzhsonsmbc.streamlit.app",
         linkColor: "purple",
         icon: (
             <svg className="w-16 h-16 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
