@@ -1,6 +1,50 @@
 export default function ProjectsSection() {
     const projects = [
         {
+        title: "AgentFlow",
+        description: "Multi-agent AI research and report generation system built with LangGraph. Orchestrates specialized Research, Analyst, Writer, and Reviewer agents with conditional routing, quality evaluation, and iterative revision workflows.",
+        tech: [
+            "Python",
+            "LangChain",
+            "LangGraph",
+            "Gemini",
+            "Tavily",
+            "FastAPI",
+            "Streamlit"
+        ],
+        colors: "from-violet-500 to-purple-600",
+        link: "/agentflow",
+        linkColor: "purple",
+        icon: (
+            <svg className="w-16 h-16 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 3v3m0 12v3M5.636 5.636l2.121 2.121m8.486 8.486 2.121 2.121M3 12h3m12 0h3M5.636 18.364l2.121-2.121m8.486-8.486 2.121-2.121M12 9a3 3 0 100 6 3 3 0 000-6z" />
+            </svg>
+        )
+    },
+    {
+        title: "DocuMind",
+        description: "AI-powered document intelligence platform using Retrieval-Augmented Generation (RAG). Supports PDF, DOCX, and TXT documents, semantic search, vector embeddings, contextual retrieval, source citations, and grounded Gemini responses with hallucination-aware abstention.",
+        tech: [
+            "Python",
+            "FastAPI",
+            "React.js",
+            "TypeScript",
+            "LangChain",
+            "ChromaDB",
+            "Gemini",
+            "Sentence Transformers"
+        ],
+        colors: "from-cyan-500 to-blue-600",
+        link: "/documind",
+        linkColor: "blue",
+        icon: (
+            <svg className="w-16 h-16 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 3h7l5 5v13H7a2 2 0 01-2-2V5a2 2 0 012-2z" />
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 3v5h5M9 13h6M9 17h6" />
+            </svg>
+        )
+    },
+        {
             title: "Education ERP",
             description: "Developed a comprehensive Education ERP for managing students, guardians, hostel, attendance, academics, examinations, and administrative workflows.",
             tech: ["React.js", "Node.js", "Express.js", "PostgreSQL", "TailwindCSS"],
