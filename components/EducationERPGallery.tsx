@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useState } from "react";
+import Reveal from "@/components/Reveal";
 
 type ProjectGlimpse = {
   title: string;
@@ -80,10 +81,8 @@ export default function EducationERPGallery({ glimpses }: EducationERPGalleryPro
     <>
       <div className="mt-6 grid gap-5 sm:grid-cols-2">
         {glimpses.map((glimpse, glimpseIndex) => (
-          <figure
-            key={glimpse.title}
-            className="overflow-hidden rounded-xl border border-slate-700 bg-slate-900/60"
-          >
+          <Reveal key={glimpse.title} delay={(glimpseIndex % 2) * 100}>
+          <figure className="soft-card overflow-hidden rounded-2xl">
             <div
               aria-label={`${glimpse.title} screenshots`}
               className="flex snap-x snap-mandatory overflow-x-auto scroll-smooth"
@@ -95,7 +94,8 @@ export default function EducationERPGallery({ glimpses }: EducationERPGalleryPro
                     type="button"
                     aria-label={`Open ${glimpse.title} screenshot ${imageIndex + 1}`}
                     onClick={() => setSelectedImage({ glimpseIndex, imageIndex })}
-                    className="relative aspect-video w-full shrink-0 snap-center bg-slate-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-400"
+                    className="relative aspect-video w-full shrink-0 snap-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-400"
+                    style={{ background: "var(--accent-soft)" }}
                   >
                     <Image
                       src={image}
@@ -107,18 +107,19 @@ export default function EducationERPGallery({ glimpses }: EducationERPGalleryPro
                   </button>
                 ))
               ) : (
-                <div className="flex aspect-video w-full shrink-0 snap-center items-center justify-center bg-slate-800">
-                  <span className="px-4 text-center text-sm text-slate-400">
+                <div className="flex aspect-video w-full shrink-0 snap-center items-center justify-center" style={{ background: "var(--accent-soft)" }}>
+                  <span className="px-4 text-center text-sm" style={{ color: "var(--muted)" }}>
                     Add screenshots to this image list
                   </span>
                 </div>
               )}
             </div>
-            <figcaption className="p-4">
-              <h3 className="font-semibold text-sky-300">{glimpse.title}</h3>
-              <p className="mt-1 text-sm text-slate-400">{glimpse.description}</p>
+            <figcaption className="p-5">
+              <h3 className="font-semibold" style={{ color: "var(--foreground)" }}>{glimpse.title}</h3>
+              <p className="mt-1 text-sm" style={{ color: "var(--muted)" }}>{glimpse.description}</p>
             </figcaption>
           </figure>
+          </Reveal>
         ))}
       </div>
 

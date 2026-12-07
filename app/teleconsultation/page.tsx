@@ -1,6 +1,9 @@
 import Link from "next/link";
 import EducationERPGallery from "../../components/EducationERPGallery";
 import type { Metadata } from "next";
+import Navigation from "@/components/Navigation";
+import Footer from "@/components/Footer";
+import Reveal from "@/components/Reveal";
 
 export const metadata: Metadata = {
   title: "Teleconsultation System – Case Study | Ghulam Rabbani",
@@ -91,13 +94,16 @@ const projectGlimpses = [
 
 export default function TeleconsultationPage() {
   return (
-    <main className="mx-auto max-w-6xl px-4 py-10 text-slate-200 sm:px-6 sm:py-16 lg:px-8">
-      <Link href="/#projects" className="text-sm text-sky-400 hover:underline">
+    <main className="page-shell min-h-screen">
+      <Navigation />
+      <div className="case-study content-width py-28">
+      <Reveal>
+      <Link href="/#projects" className="eyebrow hover:opacity-70">
         ← Back to projects
       </Link>
 
-      <h1 className="mt-6 text-3xl font-bold text-white sm:text-4xl">
-        Teleconsultation System
+      <h1 className="mt-7 text-[clamp(48px,8vw,82px)] font-[650] leading-[.94] tracking-[-.06em] text-white">
+        Teleconsultation <span className="text-[#f06449] italic">System</span>
       </h1>
       <p className="mt-4 max-w-3xl text-base text-slate-300 sm:text-lg">
         A multispecialty teleconsulting platform that coordinates patient intake,
@@ -115,8 +121,9 @@ export default function TeleconsultationPage() {
           </span>
         ))}
       </div>
+      </Reveal>
 
-      <section className="mt-12">
+      <Reveal><section className="mt-12">
         <h2 className="text-xl font-semibold text-white sm:text-2xl">
           How the system works
         </h2>
@@ -128,16 +135,16 @@ export default function TeleconsultationPage() {
           patient history, and document the consultation with a prescription and
           any needed follow-up.
         </p>
-      </section>
+      </section></Reveal>
 
-      <section className="mt-12">
+      <Reveal><section className="mt-12">
         <h2 className="text-xl font-semibold text-white sm:text-2xl">
           Role-based workflows
         </h2>
         <div className="mt-6 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {roles.map((role) => (
+          {roles.map((role, index) => (
+            <Reveal key={role.title} delay={index * 100}>
             <article
-              key={role.title}
               className="rounded-xl border border-slate-700 bg-slate-900/60 p-4 sm:p-6"
             >
               <h3 className="text-lg font-semibold text-sky-300 sm:text-xl">
@@ -152,11 +159,12 @@ export default function TeleconsultationPage() {
                 ))}
               </ul>
             </article>
+            </Reveal>
           ))}
         </div>
-      </section>
+      </section></Reveal>
 
-      <section className="mt-12">
+      <Reveal><section className="mt-12">
         <h2 className="text-xl font-semibold text-white sm:text-2xl">
           Consultation and prescription
         </h2>
@@ -172,9 +180,9 @@ export default function TeleconsultationPage() {
             session.
           </p>
         </div>
-      </section>
+      </section></Reveal>
 
-      <section className="mt-12">
+      <Reveal><section className="mt-12">
         <h2 className="text-xl font-semibold text-white sm:text-2xl">
           Platform capabilities
         </h2>
@@ -188,9 +196,9 @@ export default function TeleconsultationPage() {
             </span>
           ))}
         </div>
-      </section>
+      </section></Reveal>
 
-      <section className="mt-12">
+      <Reveal><section className="mt-12">
         <h2 className="text-xl font-semibold text-white sm:text-2xl">
           A few glimpses of the project
         </h2>
@@ -199,9 +207,9 @@ export default function TeleconsultationPage() {
           Select any image to view it larger.
         </p>
         <EducationERPGallery glimpses={projectGlimpses} />
-      </section>
+      </section></Reveal>
 
-      <section className="mt-12">
+      <Reveal><section className="mt-12">
         <h2 className="text-xl font-semibold text-white sm:text-2xl">
           Project scope
         </h2>
@@ -210,7 +218,9 @@ export default function TeleconsultationPage() {
           patient-facing care journey—from registration and vitals through
           scheduling, a video consultation, and prescription follow-up.
         </p>
-      </section>
+      </section></Reveal>
+      </div>
+      <Footer />
     </main>
   );
 }

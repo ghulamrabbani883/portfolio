@@ -1,3 +1,5 @@
+import Reveal from "@/components/Reveal";
+
 export default function EducationSection() {
     const education = [
         {
@@ -37,48 +39,53 @@ export default function EducationSection() {
     ];
 
     return (
-        <section id="education" className="py-20 bg-white dark:bg-slate-900">
-            <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-                <h2 className="text-4xl font-bold text-center text-slate-900 dark:text-white mb-16">
-                    Education & Certifications
-                </h2>
+        <section id="education" className="py-24 sm:py-32" style={{ background: "var(--surface)" }}>
+            <div className="content-width">
+                <Reveal>
+                    <div className="eyebrow">04 / Background</div>
+                    <h2 className="section-title">Education & learning.</h2>
+                </Reveal>
 
                 {/* Education */}
-                <div className="mb-12">
-                    <h3 className="text-2xl font-semibold text-slate-900 dark:text-white mb-8">Education</h3>
-                    <div className="space-y-6">
+                <div className="mt-14 grid gap-10 lg:grid-cols-[180px_1fr]">
+                    <h3 className="font-mono text-xs uppercase tracking-[0.18em]" style={{ color: "var(--accent)" }}>Education</h3>
+                    <div>
                         {education.map((edu, index) => (
-                            <div key={index} className="flex flex-col md:flex-row md:items-center justify-between p-6 bg-slate-50 dark:bg-slate-800 rounded-lg">
-                                <div>
-                                    <h4 className="text-xl font-semibold text-slate-900 dark:text-white">{edu.degree}</h4>
-                                    <p className="text-slate-600 dark:text-slate-400">{edu.institution}</p>
+                            <Reveal key={index} delay={index * 100}>
+                                <div className="flex flex-col justify-between border-t py-6 md:flex-row md:items-center" style={{ borderColor: "var(--line)" }}>
+                                    <div>
+                                        <h4 className="text-xl font-semibold">{edu.degree}</h4>
+                                        <p className="mt-1 text-sm" style={{ color: "var(--muted)" }}>{edu.institution}</p>
+                                    </div>
+                                    <div className="mt-3 md:mt-0">
+                                        <span className="font-mono text-xs" style={{ color: "var(--accent)" }}>{edu.period}</span>
+                                    </div>
                                 </div>
-                                <div className="mt-2 md:mt-0">
-                                    <span className="text-blue-600 dark:text-blue-400 font-semibold">{edu.period}</span>
-                                </div>
-                            </div>
+                            </Reveal>
                         ))}
                     </div>
                 </div>
 
                 {/* Certifications */}
-                <div>
-                    <h3 className="text-2xl font-semibold text-slate-900 dark:text-white mb-8">Certifications</h3>
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div className="mt-16 grid gap-10 lg:grid-cols-[180px_1fr]">
+                    <h3 className="font-mono text-xs uppercase tracking-[0.18em]" style={{ color: "var(--accent)" }}>Certifications</h3>
+                    <div className="grid gap-px border sm:grid-cols-2" style={{ borderColor: "var(--line)", background: "var(--line)" }}>
                         {certifications.map((cert, index) => (
-                            <div key={index} className={`p-6 bg-gradient-to-r ${cert.color} rounded-lg border ${cert.borderColor}`}>
-                                <div className="flex items-center mb-4">
-                                    <div className={`w-12 h-12 ${cert.iconBg} rounded-lg flex items-center justify-center mr-4`}>
-                                        <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" />
-                                        </svg>
-                                    </div>
-                                    <div>
-                                        <h4 className="text-lg font-semibold text-slate-900 dark:text-white">{cert.title}</h4>
-                                        <p className={cert.textColor}>{cert.provider}</p>
+                            <Reveal key={index} delay={index * 120}>
+                                <div className="h-full p-6" style={{ background: "var(--surface)" }}>
+                                    <div className="flex items-center">
+                                        <div className="mr-4 grid h-11 w-11 place-items-center rounded-full bg-[#f06449]">
+                                            <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" />
+                                            </svg>
+                                        </div>
+                                        <div>
+                                            <h4 className="text-lg font-semibold">{cert.title}</h4>
+                                            <p className="text-sm" style={{ color: "var(--muted)" }}>{cert.provider}</p>
+                                        </div>
                                     </div>
                                 </div>
-                            </div>
+                            </Reveal>
                         ))}
                     </div>
                 </div>

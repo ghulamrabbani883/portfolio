@@ -1,3 +1,5 @@
+import Reveal from "@/components/Reveal";
+
 export default function ProjectsSection() {
     const projects = [
         {
@@ -124,52 +126,36 @@ export default function ProjectsSection() {
         }
     ];
 
-    const getTechBadgeColor = (tech: string) => {
-        const colorMap: { [key: string]: string } = {
-            "React.js": "bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200",
-            "React Native": "bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200",
-            "Next.js": "bg-gray-100 dark:bg-gray-700 text-gray-800 dark:text-gray-200",
-            "Node.js": "bg-green-100 dark:bg-green-900 text-green-800 dark:text-green-200",
-            "Express.js": "bg-green-100 dark:bg-green-900 text-green-800 dark:text-green-200",
-            "MongoDB": "bg-yellow-100 dark:bg-yellow-900 text-yellow-800 dark:text-yellow-200",
-            "NestJS": "bg-red-100 dark:bg-red-900 text-red-800 dark:text-red-200",
-            "Frappe": "bg-green-100 dark:bg-green-900 text-green-800 dark:text-green-200",
-            "TailwindCSS": "bg-cyan-100 dark:bg-cyan-900 text-cyan-800 dark:text-cyan-200",
-            "Jitsi": "bg-purple-100 dark:bg-purple-900 text-purple-800 dark:text-purple-200"
-        };
-        return colorMap[tech] || "bg-gray-100 dark:bg-gray-700 text-gray-800 dark:text-gray-200";
-    };
-
     return (
-        <section id="projects" className="py-20">
-            <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-                <h2 className="text-4xl font-bold text-center text-slate-900 dark:text-white mb-16">
-                    Featured Projects
-                </h2>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <section id="projects" className="py-24 sm:py-32">
+            <div className="content-width">
+                <Reveal>
+                    <div className="eyebrow">03 / Selected work</div>
+                    <h2 className="section-title">Built to solve.</h2>
+                </Reveal>
+                <div className="mt-14 grid gap-x-8 gap-y-12 md:grid-cols-2">
                     {projects.map((project, index) => (
-                        <div
-                            key={index}
-                            className="bg-white dark:bg-slate-800 rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow group"
-                        >
-                            <div className={`h-48 bg-gradient-to-r ${project.colors} flex items-center justify-center relative`}>
-                                {project.icon}
+                        <Reveal key={index} delay={(index % 2) * 120}>
+                        <div className="project-card group">
+                            <div className={`relative flex h-64 items-center justify-center overflow-hidden rounded-[28px] bg-gradient-to-br ${project.colors}`}>
+                                <div className="absolute inset-0 opacity-20" style={{ backgroundImage: "radial-gradient(circle at 20% 20%, white 1px, transparent 1px)", backgroundSize: "18px 18px" }} />
+                                <div className="project-art transition-transform duration-500 group-hover:scale-110 group-hover:-rotate-3">{project.icon}</div>
                                 {project.link && (
-                                    <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-all duration-300 flex items-center justify-center">
+                                    <div className="absolute inset-0 flex items-center justify-center bg-black/10 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
                                         <a
                                             href={project.link}
                                             target={project.link.startsWith("/") ? undefined : "_blank"}
                                             rel={project.link.startsWith("/") ? undefined : "noopener noreferrer"}
-                                            className={`opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-white text-${project.linkColor}-600 px-4 py-2 rounded-lg font-semibold hover:bg-gray-100`}
+                                            className="rounded-full bg-white px-5 py-3 text-sm font-semibold text-[#171816] shadow-xl"
                                         >
                                             {project.link.startsWith("/") ? "View Project" : "View Live Site"}
                                         </a>
                                     </div>
                                 )}
                             </div>
-                            <div className="p-6">
-                                <div className="flex items-center justify-between mb-3">
-                                    <h3 className="text-xl font-bold text-slate-900 dark:text-white">
+                            <div className="px-2 pt-6">
+                                <div className="mb-3 flex items-center justify-between">
+                                    <h3 className="text-2xl font-semibold tracking-tight">
                                         {project.title}
                                     </h3>
                                     {project.link && (
@@ -177,7 +163,8 @@ export default function ProjectsSection() {
                                             href={project.link}
                                             target={project.link.startsWith("/") ? undefined : "_blank"}
                                             rel={project.link.startsWith("/") ? undefined : "noopener noreferrer"}
-                                            className={`text-${project.linkColor}-600 dark:text-${project.linkColor}-400 hover:text-${project.linkColor}-700 dark:hover:text-${project.linkColor}-300 transition-colors`}
+                                            className="grid h-9 w-9 place-items-center rounded-full border transition-transform hover:-translate-y-1"
+                                            style={{ borderColor: "var(--line)", color: "var(--accent)" }}
                                         >
                                             <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
@@ -185,14 +172,15 @@ export default function ProjectsSection() {
                                         </a>
                                     )}
                                 </div>
-                                <p className="text-slate-600 dark:text-slate-400 mb-4 whitespace-pre-line">
+                                <p className="mb-5 text-sm leading-7" style={{ color: "var(--muted)" }}>
                                     {project.description}
                                 </p>
-                                <div className="flex flex-wrap gap-2 mb-4">
+                                <div className="flex flex-wrap gap-2">
                                     {project.tech.map((tech, techIndex) => (
                                         <span
                                             key={techIndex}
-                                            className={`px-3 py-1 text-sm rounded-full ${getTechBadgeColor(tech)}`}
+                                            className="border-b pb-1 text-xs font-medium"
+                                            style={{ borderColor: "var(--line)", color: "var(--muted)" }}
                                         >
                                             {tech}
                                         </span>
@@ -200,6 +188,7 @@ export default function ProjectsSection() {
                                 </div>
                             </div>
                         </div>
+                        </Reveal>
                     ))}
                 </div>
             </div>

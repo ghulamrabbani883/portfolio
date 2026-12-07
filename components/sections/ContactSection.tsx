@@ -1,3 +1,5 @@
+import Reveal from "@/components/Reveal";
+
 export default function ContactSection() {
     const contactMethods = [
         {
@@ -91,28 +93,34 @@ export default function ContactSection() {
     ];
 
     return (
-        <section id="contact" className="py-20">
-            <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-                <h2 className="text-4xl font-bold text-center text-slate-900 dark:text-white mb-8">
-                    Let's Work Together
-                </h2>
-                <p className="text-xl text-slate-600 dark:text-slate-400 mb-12 text-center">
-                    I'm always interested in new opportunities and exciting projects. Let's connect!
-                </p>
+        <section id="contact" className="py-24 sm:py-32">
+            <div className="content-width">
+                <Reveal>
+                <div className="rounded-[36px] px-6 py-14 text-center sm:px-12 sm:py-20" style={{ background: "var(--foreground)", color: "var(--background)" }}>
+                    <div className="mx-auto inline-flex items-center gap-2 rounded-full border px-4 py-2 text-xs font-semibold" style={{ borderColor: "color-mix(in srgb, var(--background) 20%, transparent)" }}>
+                        <span className="h-2 w-2 rounded-full bg-[#69bd72]" />
+                        Available for opportunities
+                    </div>
+                    <h2 className="mx-auto mt-7 max-w-[850px] text-[clamp(44px,7vw,82px)] font-[650] leading-[0.95] tracking-[-0.06em]">
+                        Have a project?<br /><span className="text-[#f06449] italic">Let&apos;s talk.</span>
+                    </h2>
+                    <p className="mx-auto mt-6 max-w-[560px] text-sm opacity-65 sm:text-base">
+                        I&apos;m always interested in new opportunities and exciting projects.
+                    </p>
 
                 {/* Contact Cards */}
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+                <div className="mt-10 grid gap-px overflow-hidden rounded-2xl border text-left sm:grid-cols-2 lg:grid-cols-4" style={{ borderColor: "color-mix(in srgb, var(--background) 15%, transparent)", background: "color-mix(in srgb, var(--background) 15%, transparent)" }}>
                     {contactMethods.map((method, index) => (
-                        <div key={index} className="bg-white dark:bg-slate-800 p-6 rounded-xl shadow-lg hover:shadow-xl transition-shadow text-center">
-                            <div className={`w-16 h-16 ${method.bgColor} rounded-full flex items-center justify-center mx-auto mb-4`}>
+                        <div key={index} className="p-5 transition-colors hover:bg-white/5" style={{ background: "var(--foreground)" }}>
+                            <div className="mb-4 grid h-10 w-10 place-items-center rounded-full" style={{ background: "color-mix(in srgb, var(--background) 10%, transparent)" }}>
                                 {method.icon}
                             </div>
-                            <h3 className="text-lg font-semibold text-slate-900 dark:text-white mb-2">{method.title}</h3>
+                            <h3 className="mb-1 text-sm font-semibold">{method.title}</h3>
                             <a
                                 href={method.href}
                                 target={method.target}
                                 rel={method.target ? "noopener noreferrer" : undefined}
-                                className={`${method.textColor} hover:underline text-sm`}
+                                className="text-xs opacity-65 hover:opacity-100"
                             >
                                 {method.value}
                             </a>
@@ -121,20 +129,22 @@ export default function ContactSection() {
                 </div>
 
                 {/* CTA Buttons */}
-                <div className="flex flex-col sm:flex-row gap-4 justify-center">
+                <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
                     {ctaButtons.map((button, index) => (
                         <a
                             key={index}
                             href={button.href}
                             target={button.target}
                             rel={button.target ? "noopener noreferrer" : undefined}
-                            className={`${button.primary || !button.secondary ? 'text-white' : ''} ${button.bgColor} px-8 py-3 rounded-lg font-semibold transition-all inline-flex items-center justify-center gap-2`}
+                            className={`${button.primary || !button.secondary ? 'text-white' : ''} ${button.bgColor} rounded-full px-6 py-3 text-sm font-semibold transition-transform hover:-translate-y-1 inline-flex items-center justify-center gap-2`}
                         >
                             {button.icon}
                             {button.text}
                         </a>
                     ))}
                 </div>
+                </div>
+                </Reveal>
             </div>
         </section>
     );

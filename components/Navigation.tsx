@@ -1,46 +1,43 @@
 "use client";
 
+import Link from "next/link";
 import { useTheme } from '@/contexts/ThemeContext';
 
 export default function Navigation() {
     const { isDark, toggleTheme } = useTheme();
 
     return (
-        <nav className="fixed top-0 w-full bg-white/80 dark:bg-slate-900/80 backdrop-blur-md z-50 border-b border-slate-200 dark:border-slate-700">
-            <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div className="flex justify-between items-center py-4">
-                    <div className="text-2xl font-bold text-slate-900 dark:text-white">
-                        Ghulam Rabbani
-                    </div>
-                    <div className="flex items-center space-x-8">
-                        <div className="hidden md:flex space-x-8">
-                            <a href="#home" className="text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Home</a>
-                            <a href="#about" className="text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">About</a>
-                            <a href="#technologies" className="text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Technologies</a>
-                            <a href="#projects" className="text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Projects</a>
-                            <a href="#education" className="text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Education</a>
-                            <a href="#contact" className="text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Contact</a>
-                        </div>
-
-                        {/* Theme Toggle Button */}
-                        <button
-                            onClick={toggleTheme}
-                            className="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors"
-                            aria-label="Toggle theme"
-                        >
-                            {isDark ? (
-                                <svg className="w-5 h-5 text-yellow-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
-                                </svg>
-                            ) : (
-                                <svg className="w-5 h-5 text-slate-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
-                                </svg>
-                            )}
-                        </button>
-                    </div>
+        <nav className="fixed top-0 z-50 w-full px-4 pt-4 sm:px-6">
+            <div className="mx-auto flex max-w-[1180px] items-center justify-between rounded-full border px-4 py-3 shadow-[0_8px_30px_rgba(20,20,20,.06)] backdrop-blur-xl"
+                style={{ background: "color-mix(in srgb, var(--background) 86%, transparent)", borderColor: "var(--line)" }}>
+                <Link href="/#home" className="flex items-center gap-3 text-sm font-bold" style={{ color: "var(--foreground)" }}>
+                    <span className="grid h-8 w-8 place-items-center rounded-full bg-[#f06449] text-[11px] text-white">GR</span>
+                    <span className="hidden sm:inline">Ghulam Rabbani</span>
+                </Link>
+                <div className="hidden items-center gap-6 lg:flex">
+                    <Link href="/#about" className="nav-link">About</Link>
+                    <Link href="/#technologies" className="nav-link">Expertise</Link>
+                    <Link href="/#projects" className="nav-link">Work</Link>
+                    <Link href="/#education" className="nav-link">Education</Link>
+                    <Link href="/#contact" className="nav-link">Contact</Link>
                 </div>
+                <button
+                    onClick={toggleTheme}
+                    className="grid h-9 w-9 place-items-center rounded-full border transition-transform hover:rotate-12"
+                    style={{ borderColor: "var(--line)", color: "var(--foreground)" }}
+                    aria-label="Toggle theme"
+                >
+                            {isDark ? (
+                                <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" /><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" /></svg>
+                            ) : (
+                                <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeWidth="1.8" d="M20.4 15.2A8.5 8.5 0 0 1 8.8 3.6 8.5 8.5 0 1 0 20.4 15.2Z" /></svg>
+                            )}
+                </button>
             </div>
+            <style jsx>{`
+                .nav-link { color: var(--muted); font-size: 13px; transition: color .2s; }
+                .nav-link:hover { color: var(--foreground); }
+            `}</style>
         </nav>
     );
 }
