@@ -13,26 +13,18 @@ interface ThemeContextType {
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
-    const [theme, setTheme] = useState<Theme>('dark');
-    const [mounted, setMounted] = useState(false);
+    const [theme, setTheme] = useState<Theme>(() => {
+        if (typeof window === 'undefined') return 'dark';
+        return (localStorage.getItem('theme') as Theme) || 'dark';
+    });
 
     useEffect(() => {
-        setMounted(true);
-
-        // Check for saved theme preference or default to dark theme
-        const savedTheme = localStorage.getItem('theme') as Theme;
-
-        // Default to dark theme if no saved preference
-        const initialTheme = savedTheme || 'dark';
-        setTheme(initialTheme);
-
-        // Apply theme to document
-        if (initialTheme === 'dark') {
+        if (theme === 'dark') {
             document.documentElement.classList.add('dark');
         } else {
             document.documentElement.classList.remove('dark');
         }
-    }, []);
+    }, [theme]);
 
     const toggleTheme = () => {
         const newTheme = theme === 'dark' ? 'light' : 'dark';
@@ -45,20 +37,6 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
             document.documentElement.classList.remove('dark');
         }
     };
-
-    if (!mounted) {
-        // Return a default dark theme during SSR/initial render
-        const defaultValue = {
-            theme: 'dark' as Theme,
-            toggleTheme: () => { },
-            isDark: true
-        };
-        return (
-            <ThemeContext.Provider value={defaultValue}>
-                {children}
-            </ThemeContext.Provider>
-        );
-    }
 
     const value = {
         theme,

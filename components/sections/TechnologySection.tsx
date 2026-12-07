@@ -1,4 +1,6 @@
 
+import Reveal from "@/components/Reveal";
+
 export default function TechnologySection() {
     const technologies = {
         "Frontend Development": {
@@ -107,80 +109,57 @@ export default function TechnologySection() {
     ];
 
     return (
-        <section
-            id="technologies"
-            className="py-20 bg-slate-50 dark:bg-slate-800 transition-colors duration-300"
-        >
-            <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <section id="technologies" className="py-24 sm:py-32" style={{ background: "var(--surface)" }}>
+            <div className="content-width">
+                <Reveal>
+                    <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+                        <div>
+                            <div className="eyebrow">02 / Expertise</div>
+                            <h2 className="section-title">Tools of the craft.</h2>
+                        </div>
+                        <p className="section-copy max-w-[420px]">
+                            Technologies, frameworks, and engineering practices I use to build
+                            scalable applications, backend systems, and practical AI solutions.
+                        </p>
+                    </div>
+                </Reveal>
 
-                <div className="text-center mb-16">
-                    <h2 className="text-4xl font-bold text-slate-900 dark:text-white mb-4">
-                        Technologies & Skills
-                    </h2>
-
-                    <p className="text-xl text-slate-600 dark:text-slate-400 max-w-3xl mx-auto">
-                        Technologies, frameworks, and engineering practices
-                        I use to build scalable full-stack applications,
-                        backend systems, and practical AI-powered solutions.
-                    </p>
-                </div>
-
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                    {Object.entries(technologies).map(
-                        ([category, { icon, items }]) => (
-                            <div
-                                key={category}
-                                className="bg-white dark:bg-slate-900 rounded-xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 border border-slate-200 dark:border-slate-700"
-                            >
-                                <div className="flex items-center mb-4">
-                                    <div className="p-3 bg-blue-100 dark:bg-blue-900 rounded-lg mr-4">
-                                        <svg
-                                            className="w-6 h-6 text-blue-600 dark:text-blue-400"
-                                            fill="none"
-                                            stroke="currentColor"
-                                            viewBox="0 0 24 24"
-                                        >
-                                            <path
-                                                strokeLinecap="round"
-                                                strokeLinejoin="round"
-                                                strokeWidth={2}
-                                                d={icon}
-                                            />
+                <div className="mt-14 grid gap-px border md:grid-cols-2 lg:grid-cols-3" style={{ borderColor: "var(--line)", background: "var(--line)" }}>
+                    {Object.entries(technologies).map(([category, { icon, items }], index) => (
+                        <Reveal key={category} delay={(index % 3) * 100}>
+                            <div className="skill-card group h-full p-7 transition-colors duration-300 hover:bg-[var(--accent-soft)]" style={{ background: "var(--surface)" }}>
+                                <div className="mb-6 flex items-center">
+                                    <div className="skill-icon mr-4 grid h-11 w-11 place-items-center rounded-full" style={{ background: "var(--accent-soft)", color: "var(--accent)" }}>
+                                        <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d={icon} />
                                         </svg>
                                     </div>
-
-                                    <h3 className="text-xl font-semibold text-slate-900 dark:text-white">
-                                        {category}
-                                    </h3>
+                                    <h3 className="max-w-[220px] text-base font-semibold">{category}</h3>
                                 </div>
-
-                                <div className="grid grid-cols-2 gap-2">
+                                <div className="flex flex-wrap gap-2">
                                     {items.map((item) => (
-                                        <div
-                                            key={item}
-                                            className="bg-slate-50 dark:bg-slate-800 rounded-lg px-3 py-2 text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors duration-200 text-center"
-                                        >
+                                        <div key={item} className="rounded-full border px-3 py-1.5 text-xs" style={{ borderColor: "var(--line)", color: "var(--muted)" }}>
                                             {item}
                                         </div>
                                     ))}
                                 </div>
                             </div>
-                        )
-                    )}
+                        </Reveal>
+                    ))}
                 </div>
 
                 {/* Core Competencies */}
-                <div className="mt-16 text-center">
-                    <div className="bg-white dark:bg-slate-900 rounded-xl p-8 shadow-lg border border-slate-200 dark:border-slate-700">
-                        <h3 className="text-2xl font-semibold text-slate-900 dark:text-white mb-6">
+                <div className="mt-16">
+                    <div className="border-t border-b py-8" style={{ borderColor: "var(--line)" }}>
+                        <h3 className="mb-6 font-mono text-xs uppercase tracking-[0.18em]" style={{ color: "var(--accent)" }}>
                             Core Competencies
                         </h3>
 
-                        <div className="flex flex-wrap justify-center gap-3">
+                        <div className="flex flex-wrap gap-x-8 gap-y-3">
                             {coreCompetencies.map((skill) => (
                                 <span
                                     key={skill}
-                                    className="bg-gradient-to-r from-blue-500 to-purple-600 text-white px-4 py-2 rounded-full text-sm font-medium hover:from-blue-600 hover:to-purple-700 transition-all duration-200 cursor-default"
+                                    className="text-sm font-medium"
                                 >
                                     {skill}
                                 </span>

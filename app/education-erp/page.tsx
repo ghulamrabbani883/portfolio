@@ -6,6 +6,9 @@
 import Link from "next/link";
 import EducationERPGallery from "../../components/EducationERPGallery";
 import type { Metadata } from "next";
+import Navigation from "@/components/Navigation";
+import Footer from "@/components/Footer";
+import Reveal from "@/components/Reveal";
 
 export const metadata: Metadata = {
   title: "Education ERP – Case Study | Ghulam Rabbani",
@@ -101,12 +104,17 @@ const projectGlimpses: {
 
 export default function EducationERPPage() {
   return (
-    <main className="mx-auto max-w-6xl px-4 py-10 text-slate-200 sm:px-6 sm:py-16 lg:px-8">
+    <main className="page-shell min-h-screen">
+      <Navigation />
+      <div className="case-study content-width py-28">
+      <Reveal>
       <Link href="/#projects" className="text-sm text-sky-400 hover:underline">
         ← Back to projects
       </Link>
 
-      <h1 className="mt-6 text-3xl font-bold text-white sm:text-4xl">Education ERP</h1>
+      <h1 className="mt-7 text-[clamp(48px,8vw,82px)] font-[650] leading-[.94] tracking-[-.06em] text-white">
+        Education <span className="text-[#f06449] italic">ERP</span>
+      </h1>
       <p className="mt-4 text-base text-slate-300 sm:text-lg">
         A comprehensive ERP that runs an institution end to end, from the first admission enquiry to the last
         fee receipt, built around a centralized payment engine and a self-service payment portal.
@@ -127,21 +135,23 @@ export default function EducationERPPage() {
           </span>
         ))}
       </div>
+      </Reveal>
 
-      <section className="mt-12">
+      <Reveal><section className="mt-12">
         <h2 className="text-xl font-semibold text-white sm:text-2xl">The problem</h2>
         <p className="mt-3 text-slate-300">
           Admissions, fees, hostel and exams usually live in separate registers and spreadsheets. Payments get
           recorded in different places, reconciliation is slow, and parents have to visit the office to pay or
           get a receipt. The goal was one system with one source of truth for students and money.
         </p>
-      </section>
+      </section></Reveal>
 
-      <section className="mt-12">
+      <Reveal><section className="mt-12">
         <h2 className="text-xl font-semibold text-white sm:text-2xl">What I built</h2>
         <div className="mt-6 grid gap-6 md:grid-cols-2">
-          {modules.map((m) => (
-            <div key={m.title} className="rounded-xl border border-slate-700 bg-slate-900/60 p-4 sm:p-6">
+          {modules.map((m, index) => (
+            <Reveal key={m.title} delay={(index % 2) * 100}>
+            <div className="rounded-xl border border-slate-700 bg-slate-900/60 p-4 sm:p-6">
               <h3 className="text-lg font-semibold text-sky-300 sm:text-xl">{m.title}</h3>
               <ul className="mt-3 list-disc space-y-2 pl-5 text-slate-300">
                 {m.points.map((p) => (
@@ -149,20 +159,21 @@ export default function EducationERPPage() {
                 ))}
               </ul>
             </div>
+            </Reveal>
           ))}
         </div>
-      </section>
+      </section></Reveal>
 
-      <section className="mt-12">
+      <Reveal><section className="mt-12">
         <h2 className="text-xl font-semibold text-white sm:text-2xl">A few glimpses of the project</h2>
         <p className="mt-3 text-slate-300">
           Explore snapshots of the project workflows below. Select an image to view it larger, or swipe through
           each gallery to see more.
         </p>
         <EducationERPGallery glimpses={projectGlimpses} />
-      </section>
+      </section></Reveal>
 
-      <section className="mt-12">
+      <Reveal><section className="mt-12">
         <h2 className="text-xl font-semibold text-white sm:text-2xl">
           Architecture highlight: why a centralized payment engine
         </h2>
@@ -172,9 +183,9 @@ export default function EducationERPPage() {
           one place to audit money movement. New modules and gateways plug in without touching existing logic.
         </p>
         {/* [ADD] an architecture diagram image here: modules -> payment engine -> gateway -> ledger */}
-      </section>
+      </section></Reveal>
 
-      <section className="mt-12">
+      <Reveal><section className="mt-12">
         <h2 className="text-xl font-semibold text-white sm:text-2xl">Also covers</h2>
         <div className="mt-3 flex flex-wrap gap-2">
           {alsoCovers.map((a) => (
@@ -183,7 +194,7 @@ export default function EducationERPPage() {
             </span>
           ))}
         </div>
-      </section>
+      </section></Reveal>
 
       {/* <section className="mt-12">
         <h2 className="text-2xl font-semibold text-white">Impact</h2>
@@ -197,15 +208,17 @@ export default function EducationERPPage() {
         </div>
       </section> */}
 
-      <section className="mt-12">
+      <Reveal><section className="mt-12">
         <h2 className="text-xl font-semibold text-white sm:text-2xl">My role</h2>
         <p className="mt-3 text-slate-300">
           Led development and architecture for the project, including PostgreSQL database design, REST APIs in
           Node/Express, the React front end, payment gateway integration, and mentoring teammates on clean,
           maintainable code.
         </p>
-      </section>
+      </section></Reveal>
 
+      </div>
+      <Footer />
     </main>
   );
 }

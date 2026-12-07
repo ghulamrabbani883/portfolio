@@ -1,111 +1,37 @@
 
+import Reveal from "@/components/Reveal";
+
 export default function AboutSection() {
     return (
-        <section id="about" className="py-20 bg-white dark:bg-slate-900">
-            <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <section id="about" className="py-24 sm:py-32">
+            <div className="content-width">
+                <Reveal>
+                    <div className="eyebrow">01 / About</div>
+                    <h2 className="section-title max-w-[800px]">Engineering with purpose, from idea to impact.</h2>
+                    <p className="section-copy mt-8 max-w-[760px] text-lg">
+                        I&apos;m a Software Engineer focused on building end-to-end
+                        software products and intelligent applications. From designing
+                        scalable backend architectures and developing full-stack
+                        platforms to implementing RAG pipelines and multi-agent AI
+                        systems, I enjoy solving complex engineering challenges
+                        through practical, maintainable, and scalable solutions.
+                    </p>
+                </Reveal>
 
-                <h2 className="text-4xl font-bold text-center text-slate-900 dark:text-white mb-16">
-                    About Me
-                </h2>
-
-                <p className="max-w-3xl mx-auto -mt-8 mb-12 text-center leading-relaxed text-slate-600 dark:text-slate-400">
-                    I'm a Software Engineer focused on building end-to-end
-                    software products and intelligent applications. From designing
-                    scalable backend architectures and developing full-stack
-                    platforms to implementing RAG pipelines and multi-agent AI
-                    systems, I enjoy solving complex engineering challenges
-                    through practical, maintainable, and scalable solutions.
-                </p>
-
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-
-                    {/* Full Stack Engineering */}
-                    <div className="text-center">
-                        <div className="w-16 h-16 bg-blue-100 dark:bg-blue-900 rounded-full flex items-center justify-center mx-auto mb-4">
-                            <svg
-                                className="w-8 h-8 text-blue-600 dark:text-blue-400"
-                                fill="none"
-                                stroke="currentColor"
-                                viewBox="0 0 24 24"
-                            >
-                                <path
-                                    strokeLinecap="round"
-                                    strokeLinejoin="round"
-                                    strokeWidth={2}
-                                    d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
-                                />
-                            </svg>
-                        </div>
-
-                        <h3 className="text-xl font-semibold text-slate-900 dark:text-white mb-2">
-                            Full-Stack Product Engineering
-                        </h3>
-
-                        <p className="text-slate-600 dark:text-slate-400">
-                            Developing end-to-end applications using React,
-                            Next.js, Node.js, Python, REST APIs, and relational
-                            and NoSQL databases.
-                        </p>
-                    </div>
-
-                    {/* AI Engineering */}
-                    <div className="text-center">
-                        <div className="w-16 h-16 bg-green-100 dark:bg-green-900 rounded-full flex items-center justify-center mx-auto mb-4">
-                            <svg
-                                className="w-8 h-8 text-green-600 dark:text-green-400"
-                                fill="none"
-                                stroke="currentColor"
-                                viewBox="0 0 24 24"
-                            >
-                                <path
-                                    strokeLinecap="round"
-                                    strokeLinejoin="round"
-                                    strokeWidth={2}
-                                    d="M13 10V3L4 14h7v7l9-11h-7z"
-                                />
-                            </svg>
-                        </div>
-
-                        <h3 className="text-xl font-semibold text-slate-900 dark:text-white mb-2">
-                            AI & Intelligent Systems
-                        </h3>
-
-                        <p className="text-slate-600 dark:text-slate-400">
-                            Building AI-powered applications using LLMs,
-                            Retrieval-Augmented Generation, vector databases,
-                            LangChain, LangGraph, and multi-agent architectures.
-                        </p>
-                    </div>
-
-                    {/* Architecture */}
-                    <div className="text-center">
-                        <div className="w-16 h-16 bg-purple-100 dark:bg-purple-900 rounded-full flex items-center justify-center mx-auto mb-4">
-                            <svg
-                                className="w-8 h-8 text-purple-600 dark:text-purple-400"
-                                fill="none"
-                                stroke="currentColor"
-                                viewBox="0 0 24 24"
-                            >
-                                <path
-                                    strokeLinecap="round"
-                                    strokeLinejoin="round"
-                                    strokeWidth={2}
-                                    d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"
-                                />
-                            </svg>
-                        </div>
-
-                        <h3 className="text-xl font-semibold text-slate-900 dark:text-white mb-2">
-                            System Architecture & Engineering
-                        </h3>
-
-                        <p className="text-slate-600 dark:text-slate-400">
-                            Designing maintainable architectures, optimizing
-                            application workflows, building reliable APIs,
-                            and engineering solutions for complex business requirements.
-                        </p>
-                    </div>
-
+                <div className="mt-14 grid border-y md:grid-cols-3" style={{ borderColor: "var(--line)" }}>
+                    {[
+                        ["01", "Full-Stack Product Engineering", "Developing end-to-end applications using React, Next.js, Node.js, Python, REST APIs, and relational and NoSQL databases."],
+                        ["02", "AI & Intelligent Systems", "Building AI-powered applications using LLMs, Retrieval-Augmented Generation, vector databases, LangChain, LangGraph, and multi-agent architectures."],
+                        ["03", "System Architecture", "Designing maintainable architectures, optimizing workflows, building reliable APIs, and engineering solutions for complex business requirements."]
+                    ].map(([number, title, copy], index) => (
+                        <Reveal key={title} delay={index * 120}>
+                            <article className="group h-full py-8 md:px-8 md:py-10" style={{ borderColor: "var(--line)", borderRight: index < 2 ? "1px solid var(--line)" : undefined }}>
+                                <span className="font-mono text-xs" style={{ color: "var(--accent)" }}>{number}</span>
+                                <h3 className="mt-8 text-xl font-semibold">{title}</h3>
+                                <p className="mt-4 text-sm leading-7" style={{ color: "var(--muted)" }}>{copy}</p>
+                            </article>
+                        </Reveal>
+                    ))}
                 </div>
             </div>
         </section>
